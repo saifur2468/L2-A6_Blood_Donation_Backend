@@ -82,6 +82,39 @@ const acceptBloodRequest = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// [NEW] অ্যাক্টিভ ডোনারদের লিস্ট আনার কন্ট্রোলার
+const getActiveDonorsForRequest = catchAsync(async (req: Request, res: Response) => {
+  const { bloodGroup, location } = req.query; // প্রয়োজনে requestId বা district/upazila অনুযায়ী ফিল্টার করতে পারো
+
+  const result = await BloodRequestService.getActiveDonorsForRequestFromDB({
+    bloodGroup: bloodGroup as string | undefined,
+    location: location as string | undefined,
+  });
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: 'Active donors retrieved successfully!',
+    data: result,
+  });
+});
+
+// [NEW] ডোনারদের ডাইনামিক ইমেইল পাঠানোর কন্ট্রোলার
+const sendDynamicEmailToDonors = catchAsync(async (req: Request, res: Response) => {
+  const senderId = req.user.id;
+  const result = await BloodRequestService.sendDynamicEmailToDonorsInDB(senderId, req.body);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: 'Dynamic email sent to active donors successfully!',
+    data: result,
+  });
+});
+
+
+
+
 export const BloodRequestController = {
   createBloodRequest,
   getMyRequests,
@@ -89,4 +122,44 @@ export const BloodRequestController = {
   deleteMyRequest,
   getAllPendingRequests,
   acceptBloodRequest, 
+  getActiveDonorsForRequest,
+  sendDynamicEmailToDonors,
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
