@@ -1,29 +1,30 @@
 model User {
-  passwordResetToken   String?   @unique
+  passwordResetToken   String?     @unique
   passwordResetExpires DateTime?
-  id            String      @id @default(uuid())
-  email         String      @unique
-  password      String?
-  googleId      String?     @unique
-  fullName      String
-  phoneNumber   String?
-  role          Role        @default(PATIENT)
-  bloodGroup    BloodGroup?
-  city          String?
-  location      String?
-  isAvailable   Boolean     @default(true)
-  lastDonatedAt DateTime?
-  profilePhoto  String?
-  isBlocked     Boolean     @default(false)
-  isDeleted     Boolean     @default(false)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  id                   String      @id @default(uuid())
+  email                String      @unique
+  password             String?
+  googleId             String?     @unique
+  fullName             String
+  phoneNumber          String?
+  role                 Role        @default(PATIENT)
+  bloodGroup           BloodGroup?
+  city                 String?
+  location             String?
+  isAvailable          Boolean     @default(true)
+  lastDonatedAt        DateTime?
+  profilePhoto         String?
+  isBlocked            Boolean     @default(false)
+  isDeleted            Boolean     @default(false)
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
 
   requestsMade  BloodRequest[]   @relation("PatientRequests")
   donationsMade DonationRecord[] @relation("DonorDonations")
   payments      Payment[]
   notifications Notification[]
   auditLogs     AuditLog[]
+  reviews       Review[]
 
   @@index([bloodGroup, city, isAvailable, isDeleted])
 }

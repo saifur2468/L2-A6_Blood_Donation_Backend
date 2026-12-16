@@ -222,9 +222,9 @@ const pool = new pg.Pool({ connectionString });
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter });
 
-const DONATION_COOLDOWN_DAYS = 120; // ৪ মাস (১২০ দিন)
+const DONATION_COOLDOWN_DAYS = 120; 
 
-// ডোনারের শেষ রক্তদানের তারিখ থেকে ৪ মাস পূর্ণ হয়েছে কি না চেক করার হেল্পার
+
 const checkDonorEligibility = (lastDonatedAt?: Date | string | null) => {
   if (!lastDonatedAt) {
     return {
@@ -252,7 +252,7 @@ const checkDonorEligibility = (lastDonatedAt?: Date | string | null) => {
   };
 };
 
-// "A+" বা "A_POSITIVE" যেকোনো ফরম্যাটকে Prisma BloodGroup enum-এ রূপান্তর
+
 const normalizeBloodGroup = (group?: string): BloodGroup | undefined => {
   if (!group) return undefined;
   const formatted = group
@@ -382,7 +382,7 @@ const getAllPendingRequestsFromDB = async () => {
   return result;
 };
 
-// [UPDATED] ৪ মাসের (১২০ দিন) কুলডাউন চেক + Accept করলে lastDonatedAt আপডেট
+
 const acceptBloodRequestInDB = async (requestId: string, donorId: string) => {
   const [request, donor] = await Promise.all([
     prisma.bloodRequest.findUnique({
@@ -411,7 +411,7 @@ const acceptBloodRequestInDB = async (requestId: string, donorId: string) => {
     throw new Error('Donor not found!');
   }
 
-  // ৪ মাসের আগে আবার Accept করতে গেলে এরর থ্রো করবে (ফ্রন্টএন্ডে Alert দেখাবে)
+ 
   const eligibility = checkDonorEligibility(donor.lastDonatedAt);
   if (!eligibility.isEligible && eligibility.lastDonatedDate && eligibility.nextEligibleDate) {
     const formattedLastDate = eligibility.lastDonatedDate.toLocaleDateString('en-GB', {
@@ -486,7 +486,7 @@ const acceptBloodRequestInDB = async (requestId: string, donorId: string) => {
   return result;
 };
 
-// ব্লাড গ্রুপ ও লোকেশন অনুযায়ী অ্যাক্টিভ ডোনারদের লিস্ট আনা
+
 const getActiveDonorsForRequestFromDB = async (query: {
   bloodGroup?: string;
   city?: string;
@@ -534,7 +534,7 @@ const getActiveDonorsForRequestFromDB = async (query: {
   return donors;
 };
 
-// সিলেক্ট করা অ্যাক্টিভ ডোনারদের ডাইনামিক ইমেইল পাঠানো
+
 const sendDynamicEmailToDonorsInDB = async (
   senderId: string,
   payload: {

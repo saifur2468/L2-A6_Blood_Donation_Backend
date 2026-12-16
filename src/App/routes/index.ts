@@ -1,9 +1,9 @@
 import express from 'express';
 import { auth } from '../middlewares/auth.js';
-import { DonationRequestController } from '../modules/donationRequest/donationRequest.controller.js';
+import { DonationRequestController } from '../modules/review.route.js';
 import { PaymentController } from '../modules/payment/payment.controller.js';
 import { UserRoutes } from '../modules/user/user.route.js'; 
-
+import { ReviewRoutes } from '../modules/review.route.js';
 const router = express.Router();
 
 router.use('/user', UserRoutes);
@@ -50,5 +50,11 @@ router.get(
   auth('PATIENT', 'ADMIN'),
   PaymentController.getMyPayments
 );
+
+
+{
+  path: '/reviews',
+  route: ReviewRoutes,
+}
 
 export const AppRoutes = router;
